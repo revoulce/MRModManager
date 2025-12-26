@@ -3,6 +3,7 @@
 namespace MRModManager.Infrastructure.Services;
 
 public class BypassPatchService : IPatchService {
+#region IPatchService Members
     public bool IsPatchInstalled(string gameRootPath) {
         string dllPath = Path.Combine(gameRootPath, "MarvelGame", "Marvel", "Binaries", "Win64", "dsound.dll");
 
@@ -26,4 +27,5 @@ public class BypassPatchService : IPatchService {
 
         await Task.CompletedTask;
     }
+#endregion
 }

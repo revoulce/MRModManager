@@ -94,9 +94,8 @@ while (true) {
                 Console.WriteLine($"Error: {ex.Message}");
             }
         }
-        else {
+        else
             Console.WriteLine("File not found.");
-        }
     }
     else if (key == "2") {
         Console.WriteLine("Deploying mods...");

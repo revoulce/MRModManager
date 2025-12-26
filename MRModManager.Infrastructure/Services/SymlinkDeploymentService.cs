@@ -5,12 +5,12 @@ using MRModManager.Core.Interfaces;
 
 namespace MRModManager.Infrastructure.Services;
 
-public partial class SymlinkDeploymentService(IGameService gameService) {
-    [DllImport("kernel32.dll", EntryPoint = "CreateSymbolicLinkW", CharSet = CharSet.Unicode, SetLastError = true)]
-    private static extern bool CreateSymbolicLink(string lpSymlinkFileName, string lpTargetFileName, int dwFlags);
-
+public class SymlinkDeploymentService(IGameService gameService) {
     private const int SymbolicLinkFlagFile = 0x0;
     private const int SymbolicLinkFlagAllowUnprivilegedCreate = 0x2;
+
+    [DllImport("kernel32.dll", EntryPoint = "CreateSymbolicLinkW", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern bool CreateSymbolicLink(string lpSymlinkFileName, string lpTargetFileName, int dwFlags);
 
     public void Deploy(List<Mod> mods, string gamePath) {
         string paksPath = gameService.GetPaksPath(gamePath);
@@ -46,9 +46,7 @@ public partial class SymlinkDeploymentService(IGameService gameService) {
             SymbolicLinkFlagFile | SymbolicLinkFlagAllowUnprivilegedCreate
         );
 
-        if (!result) {
-            result = CreateSymbolicLink(linkPath, sourcePath, SymbolicLinkFlagFile);
-        }
+        if (!result) result = CreateSymbolicLink(linkPath, sourcePath, SymbolicLinkFlagFile);
 
         if (!result) {
             int error = Marshal.GetLastWin32Error();
@@ -62,8 +60,7 @@ public partial class SymlinkDeploymentService(IGameService gameService) {
             Console.WriteLine("Try running as Administrator or enable Windows Developer Mode.");
             Console.ResetColor();
         }
-        else {
+        else
             Console.WriteLine($"Linked: {Path.GetFileName(linkPath)} -> {Path.GetFileName(sourcePath)}");
-        }
     }
 }

@@ -4,7 +4,7 @@ public enum ModFileType {
     Pak,
     Utoc,
     Ucas,
-    Unknown
+    Unknown,
 }
 
 public class ModFile {

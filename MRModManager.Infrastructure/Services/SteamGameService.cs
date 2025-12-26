@@ -9,6 +9,7 @@ namespace MRModManager.Infrastructure.Services;
 public partial class SteamGameService : IGameService {
     private const string SteamAppId = "2767030";
 
+#region IGameService Members
     public async Task<string?> FindGamePathAsync() {
         return await Task.Run(() => {
                 try {
@@ -26,7 +27,8 @@ public partial class SteamGameService : IGameService {
                         where !string.IsNullOrEmpty(installDir)
                         select Path.Combine(libPath, "steamapps", "common", installDir) into fullGamePath
                         where ValidateGamePath(fullGamePath)
-                        select fullGamePath) { return fullGamePath; }
+                        select fullGamePath)
+                        return fullGamePath;
                 }
                 catch (Exception ex) {
                     Console.WriteLine($"Error finding game: {ex.Message}");
@@ -47,6 +49,7 @@ public partial class SteamGameService : IGameService {
 
     public string GetPaksPath(string gameRootPath)
         => Path.Combine(gameRootPath, "MarvelGame", "Marvel", "Content", "Paks");
+#endregion
 
     private string? GetSteamPath() {
         using RegistryKey? key = Registry.CurrentUser.OpenSubKey(@"Software\Valve\Steam");

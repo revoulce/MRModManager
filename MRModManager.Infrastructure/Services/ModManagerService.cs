@@ -6,10 +6,8 @@ using MRModManager.Core.Entities;
 namespace MRModManager.Infrastructure.Services;
 
 public class ModManagerService {
-    private readonly string _storageRoot;
     private readonly string _dbPath;
-
-    public List<Mod> InstalledMods { get; private set; } = [];
+    private readonly string _storageRoot;
 
     public ModManagerService() {
         string appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
@@ -19,6 +17,8 @@ public class ModManagerService {
         if (!Directory.Exists(_storageRoot)) Directory.CreateDirectory(_storageRoot);
         LoadDatabase();
     }
+
+    public List<Mod> InstalledMods { get; private set; } = [];
 
     public async Task<Mod> ImportModAsync(string zipPath) {
         var modId = Guid.NewGuid().ToString();
@@ -68,7 +68,7 @@ public class ModManagerService {
     }
 
     private void SaveDatabase() {
-        string json = JsonSerializer.Serialize(InstalledMods, new JsonSerializerOptions { WriteIndented = true });
+        string json = JsonSerializer.Serialize(InstalledMods, new JsonSerializerOptions { WriteIndented = true, });
         File.WriteAllText(_dbPath, json);
     }
 
