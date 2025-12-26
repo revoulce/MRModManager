@@ -15,10 +15,11 @@ public class ModFile {
 
 public class Mod {
     public string Id { get; set; } = Guid.NewGuid().ToString();
-    public string Name { get; set; }
-    public string Version { get; set; }
-    public bool IsEnabled { get; set; }
-    public int LoadOrder { get; set; }
+    public string Name { get; set; } = "Unknown Mod";
+    public bool IsEnabled { get; set; } = true;
+    public int LoadOrder { get; set; } = 0;
+
+    public string StoragePath { get; set; }
 
     public List<ModFile> Files { get; set; } = [];
 }

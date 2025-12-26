@@ -1,4 +1,5 @@
-﻿using MRModManager.Infrastructure.Services;
+﻿using MRModManager.Core.Entities;
+using MRModManager.Infrastructure.Services;
 
 Console.WriteLine("=== Marvel Rivals Mod Manager (Prototype) ===");
 
@@ -59,5 +60,57 @@ else {
 
 Console.ResetColor();
 Console.WriteLine($"\nPaks location: {gameService.GetPaksPath(gamePath)}");
+
+Console.WriteLine("\n=== Mod Manager Core Test ===");
+
+var modService = new ModManagerService();
+var deployService = new SymlinkDeploymentService(gameService);
+
+while (true) {
+    Console.WriteLine($"\nInstalled Mods: {modService.InstalledMods.Count}");
+
+    foreach (Mod m in modService.InstalledMods)
+        Console.WriteLine($" - [{m.LoadOrder}] {m.Name} (Enabled: {m.IsEnabled}) Files: {m.Files.Count}");
+
+    Console.WriteLine("\nCommands:");
+    Console.WriteLine("1. Import Mod (.zip)");
+    Console.WriteLine("2. Deploy (Apply Mods to Game)");
+    Console.WriteLine("3. Exit");
+    Console.Write("> ");
+
+    string? key = Console.ReadLine();
+
+    if (key == "1") {
+        Console.WriteLine("Enter path to .zip file:");
+        string? zipPath = Console.ReadLine()?.Trim('"');
+
+        if (File.Exists(zipPath)) {
+            try {
+                Console.WriteLine("Importing...");
+                Mod mod = await modService.ImportModAsync(zipPath);
+                Console.WriteLine($"Success! Imported '{mod.Name}' with {mod.Files.Count} files.");
+            }
+            catch (Exception ex) {
+                Console.WriteLine($"Error: {ex.Message}");
+            }
+        }
+        else {
+            Console.WriteLine("File not found.");
+        }
+    }
+    else if (key == "2") {
+        Console.WriteLine("Deploying mods...");
+
+        try {
+            deployService.Deploy(modService.InstalledMods, gamePath);
+            Console.WriteLine("Done! Check 'MarvelGame/Marvel/Content/Paks/~mods' folder.");
+        }
+        catch (Exception ex) {
+            Console.WriteLine($"Deploy Error: {ex.Message}");
+        }
+    }
+    else if (key == "3") break;
+}
+
 Console.WriteLine("\nPress any key to exit...");
 Console.ReadKey();
