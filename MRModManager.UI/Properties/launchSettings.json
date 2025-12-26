@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "MRModManager.UI (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "MRModManager.UI (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
