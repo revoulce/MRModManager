@@ -2,4 +2,8 @@
   <Project Path="MRModManager.Cli/MRModManager.Cli.csproj" />
   <Project Path="MRModManager.Core/MRModManager.Core.csproj" />
   <Project Path="MRModManager.Infrastructure/MRModManager.Infrastructure.csproj" />
+  <Project Path="MRModManager.UI/MRModManager.UI.csproj" Id="748d37bb-29cc-49ea-901a-0d06c59e3b0d">
+    <Platform Project="x64" />
+    <Deploy />
+  </Project>
 </Solution>
