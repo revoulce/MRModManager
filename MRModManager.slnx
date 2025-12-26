@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="MRModManager.Cli/MRModManager.Cli.csproj" />
+  <Project Path="MRModManager.Core/MRModManager.Core.csproj" />
+  <Project Path="MRModManager.Infrastructure/MRModManager.Infrastructure.csproj" />
+</Solution>
